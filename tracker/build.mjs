@@ -10,4 +10,4 @@ const app = source("index.html")
   .replace('<link rel="stylesheet" href="style.css">', () => "<style>\n" + styles + "</style>")
   .replace('<script src="app.js"></script>', () => "<script>\n" + source("app.js") + "</script>")
   .replace("</body>", () => "<!-- Font licenses\n" + licenses.join("\n") + "\n-->\n</body>");
-writeFileSync(new URL("../Daily-Tracker.html", import.meta.url), app);
+writeFileSync(new URL("../Time-AI.html", import.meta.url), app);

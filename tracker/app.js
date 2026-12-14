@@ -607,7 +607,7 @@
     stop(snapshot); // Export a point-in-time total without interrupting the live task.
     const file = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
     const link = document.createElement("a");
-    link.download = "Daily-Tracker-" + today + ".json";
+    link.download = "Time-AI-" + today + ".json";
     link.href = URL.createObjectURL(file);
     document.body.append(link);
     link.click();
@@ -635,7 +635,7 @@
         update("Imported backup");
       });
     } catch {
-      formError("data", "Choose a valid Daily Tracker JSON backup. No data was changed.");
+      formError("data", "Choose a valid Time AI JSON backup. No data was changed.");
     }
   };
 

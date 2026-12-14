@@ -1,4 +1,4 @@
-"""Point-in-time Daily Tracker JSON snapshots and revision-checked restores."""
+"""Point-in-time Time AI JSON snapshots and revision-checked restores."""
 import hashlib
 import json
 import time
@@ -30,7 +30,7 @@ def validate_backup(raw: bytes, digest: str) -> dict:
     try:
         state = validate(json.loads(raw.decode("utf-8"), object_pairs_hook=unique))
     except (ValueError, RecursionError) as exc:
-        raise ValueError("Invalid Daily Tracker backup") from exc
+        raise ValueError("Invalid Time AI backup") from exc
     check(state["running"] is None, "A backup cannot contain a running timer")
     return state
 

@@ -37,7 +37,7 @@ async function run() {
   page.on('pageerror',e=>errors.push(String(e)));
   await page.clock.setFixedTime(now);
   const old="http://localhost:3020/";
-  await page.route(old,r=>r.fulfill({path:join(root,"../Daily-Tracker.html"),contentType:"text/html"}));
+  await page.route(old,r=>r.fulfill({path:join(root,"../Time-AI.html"),contentType:"text/html"}));
   await page.goto(old);
   await page.evaluate(obj=>localStorage.setItem('daily-tracker.v1',JSON.stringify(obj)),state);
   await page.reload();

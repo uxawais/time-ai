@@ -1,9 +1,9 @@
-Daily Tracker for Windows 10 and 11 (64-bit x64)
+Time AI for Windows 10 and 11 (64-bit x64)
 ================================================
 
 Your first transfer
 
-1. On your Windows computer, open the ORIGINAL Daily-Tracker.html in the
+1. On your Windows computer, open the ORIGINAL Time-AI.html in the
    browser and profile where you can see your tasks and history. Pause any
    running task. Select Backups > Export backup and keep the JSON file safe.
    Check that the history looks right before exporting. You can close
@@ -21,7 +21,7 @@ Your first transfer
    leaves your browser records untouched.
 
 4. The tracker opens in your browser. Check yesterday, a past week and
-   today's task list. From now on open Daily Tracker (Codex) on your
+   today's task list. From now on open Time AI (Codex) on your
    desktop. Keep the minimized service window open while using the page.
    You can close it after closing the browser tab. The Codex tools work
    even when the tracker page is closed.
@@ -56,9 +56,9 @@ Use your own Windows account and keep the database and backups private.
 Troubleshooting and recovery
 
 - If the shortcut is missing, open %LOCALAPPDATA%\DailyTracker and run
-  Daily Tracker.cmd. Reopen this shortcut after restarting Windows.
+  Time AI.cmd. Reopen this shortcut after restarting Windows.
 - If Setup reports a problem, keep the original tracker and JSON. Check
-  that you selected a Daily Tracker JSON export with saved tasks. If
+  that you selected a Time AI JSON export with saved tasks. If
   necessary, use the existing Backups menu to restore a different copy.
   Import replaces current data, so first export your latest records.
 - If an edit conflicts with another tab or Codex, export the pending edits

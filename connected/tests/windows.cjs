@@ -16,7 +16,7 @@ const run = (args, input) => execFileSync(exe, args, { cwd: app, env, input, enc
 let proc, browser;
 async function test() {
   console.log(dir);
-  execFileSync(resolve(process.argv[2]), ["x",resolve(__dirname,"../../Daily-Tracker.exe"),"-o"+dir]);
+  execFileSync(resolve(process.argv[2]), ["x",resolve(__dirname,"../../Time-AI.exe"),"-o"+dir]);
   assert(!readdirSync(app).some(name => /\.(toml|json|sqlite3)$/i.test(name)));
   assert(!existsSync(join(dir,"data")));
   const launch = [

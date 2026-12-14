@@ -1,4 +1,4 @@
-"""Loopback-only transport for the original Daily Tracker UI."""
+"""Loopback-only transport for the original Time AI UI."""
 import argparse
 import http.client
 import json

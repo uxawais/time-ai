@@ -1,7 +1,7 @@
 // Preserve the standalone download and reuse its exact templates, styles and clock.
 import {readFileSync, writeFileSync} from "node:fs";
 const read = p => readFileSync(new URL(p,import.meta.url),"utf8");
-let html = read("../Daily-Tracker.html");
+let html = read("../Time-AI.html");
 function edit(a,b) {
   const before = html;
   html = html.replace(a,() => b);

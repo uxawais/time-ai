@@ -19,7 +19,7 @@ URL = f"http://127.0.0.1:{PORT}/"
 
 
 def notice(text):
-    ctypes.windll.user32.MessageBoxW(None, text, "Daily Tracker", 0x30)
+    ctypes.windll.user32.MessageBoxW(None, text, "Time AI", 0x30)
 
 
 def open_window():
@@ -34,7 +34,7 @@ def open_window():
             except OSError:
                 pass
     if not webbrowser.open(URL):
-        notice("Open Daily Tracker in your browser at " + URL)
+        notice("Open Time AI in your browser at " + URL)
 
 
 class AppServer(ThreadingHTTPServer):
@@ -98,5 +98,5 @@ if __name__ == "__main__":
     except Exception as error:
         if "--drive-backup" in sys.argv:
             sys.exit(1)
-        notice(f"Daily Tracker could not finish.\n\n{error}")
+        notice(f"Time AI could not finish.\n\n{error}")
         sys.exit(1)

@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Daily Tracker - Setup
+title Time AI - Setup
 if not exist "%~dp0app\python.exe" (
   echo Extract the entire ZIP first, then run Install.cmd.
   pause

@@ -49,7 +49,7 @@
         const action = connect ? "Connect" : "Disconnect";
         const button = integrationButton(action, connect ? "secondary" : "plain danger", () => {
           const detail = connect
-            ? "Daily Tracker will add daily_tracker to " + name + " settings. This allows access to your task history, tasks and timers. Restart " + name + " to apply the change."
+            ? "Time AI will add daily_tracker to " + name + " settings. This allows access to your task history, tasks and timers. Restart " + name + " to apply the change."
             : "This removes daily_tracker from " + name + " settings. Quit and restart " + name + " to end access. Your tasks and history will stay on this computer.";
           confirmAction(action + " " + name + "?", detail, action, () => manage(key, action.toLowerCase()));
           $("confirm-action").classList.toggle("destructive", !connect);
@@ -83,7 +83,7 @@
         configured: "Restart " + name + " to load daily_tracker.",
         disconnected: "Restart " + name + " to finish disconnecting.",
         tested: "The local server listed all five tools and read test data. To verify access, ask " + name + " to use daily_tracker to read today’s tasks.",
-        failed: "The local MCP test failed. Check the Daily Tracker installation.",
+        failed: "The local MCP test failed. Check the Time AI installation.",
         unchanged: "Settings may have changed. Check the current configuration before trying again."
       };
       integrationMessage(messages[data.result], ["unchanged", "failed"].includes(data.result));

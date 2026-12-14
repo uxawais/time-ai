@@ -1,10 +1,10 @@
-# time-ai
+# Time AI
 
-Daily Tracker is a local-first task planner and time tracker for Windows. Plan a day, run one timer at a time, and review your weekly totals. The connected version lets Codex work with the same tasks through MCP.
+Time AI is a local-first task planner and time tracker for Windows. Plan a day, run one timer at a time, and review your weekly totals. The connected version lets Codex work with the same tasks through MCP.
 
 ## Try it in your browser
 
-Download [Daily-Tracker.html](https://github.com/uxawais/time-ai/raw/refs/heads/main/Daily-Tracker.html) and open it locally. Pick a date, add your tasks, and press play on a task to start tracking. Starting another task pauses the previous one.
+Download [Time-AI.html](https://github.com/uxawais/time-ai/raw/refs/heads/main/Time-AI.html) and open it locally. Pick a date, add your tasks, and press play on a task to start tracking. Starting another task pauses the previous one.
 
 The standalone file saves data in the current browser profile. Use **Backups** to export your records before moving the file or clearing browser storage.
 
@@ -58,7 +58,7 @@ To build the Windows installer, install NSIS 3.13, put `makensis` on your PATH, 
 python connected/windows/build.py "<path-to-embedded-python-zip>"
 ```
 
-The build writes `Daily-Tracker.exe` to the repository root. In the installed app, open **Settings → Integrations** to connect Codex.
+The build writes `Time-AI.exe` to the repository root. In the installed app, open **Settings → Integrations** to connect Codex.
 
 ## License
 

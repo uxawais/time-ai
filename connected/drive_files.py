@@ -1,4 +1,4 @@
-"""Drive v3 file transport. Only the private Daily Tracker backup space is used."""
+"""Drive v3 file transport. Only the private Time AI backup space is used."""
 from datetime import datetime
 import hashlib
 import http.client
@@ -87,7 +87,7 @@ class DriveFiles:
         digest = hashlib.sha256(raw).hexdigest()
         validate_backup(raw, digest)
         metadata = {
-            "name": "Daily-Tracker.json",
+            "name": "Time-AI.json",
             "parents": ["appDataFolder"],
             "mimeType": "application/json",
             "appProperties": {"dailyTracker": "backup-v1", "sha256": digest},

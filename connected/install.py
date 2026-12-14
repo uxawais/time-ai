@@ -21,8 +21,8 @@ def choose_backup():
     encoded = powershell("""
         Add-Type -AssemblyName System.Windows.Forms
         $picker = New-Object System.Windows.Forms.OpenFileDialog
-        $picker.Title = 'Select your exported Daily Tracker JSON backup'
-        $picker.Filter = 'Daily Tracker backup (*.json)|*.json'
+        $picker.Title = 'Select your exported Time AI JSON backup'
+        $picker.Filter = 'Time AI backup (*.json)|*.json'
         $picker.InitialDirectory = [IO.Path]::Combine($env:USERPROFILE,'Downloads')
         if ($picker.ShowDialog() -eq 'OK') {
           [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($picker.FileName))
@@ -46,7 +46,7 @@ def install_files(src, base):
                 shutil.copyfile(f,stage/f.name)
             stage.rename(app)
     if any(not (app/f.name).is_file() or digest(app/f.name)!=digest(f) for f in files):
-        raise ValueError("A different Daily Tracker installation exists. Left it and its database intact.")
+        raise ValueError("A different Time AI installation exists. Left it and its database intact.")
     return app
 
 
@@ -56,7 +56,7 @@ def main():
     sys.stdout.reconfigure(errors="replace")
     base = Path(os.environ["LOCALAPPDATA"]) / "DailyTracker"
     data = base / "data"
-    print("Daily Tracker for Windows\n")
+    print("Time AI for Windows\n")
     print("This setup copies your exported backup to a private SQLite database,")
     print("then adds daily_tracker to your Windows Codex settings.")
     print("Close Codex and pause your old tracker before continuing.\n")
@@ -74,12 +74,12 @@ def main():
     register(Path(os.environ.get("CODEX_HOME") or (Path.home()/".codex")),app,data)
     print("The MCP self-test passed and Codex settings are ready.")
     print("Restart Codex and open a local chat. Ask it to use daily_tracker to summarize your week.")
-    launcher = base / "Daily Tracker.cmd"
+    launcher = base / "Time AI.cmd"
     launcher.write_bytes(b'@echo off\r\n"%~dp0app\\python.exe" "%~dp0app\\web.py" --data "%~dp0data" --open\r\nif errorlevel 1 pause\r\n')
     try:
         powershell("""
             $desktop = [Environment]::GetFolderPath('DesktopDirectory')
-            $link = Join-Path $desktop 'Daily Tracker (Codex).lnk'
+            $link = Join-Path $desktop 'Time AI (Codex).lnk'
             if (!(Test-Path -LiteralPath $link)) {
                 $s = (New-Object -ComObject WScript.Shell).CreateShortcut($link)
                 $s.TargetPath = $env:TRACKER_CMD
@@ -90,7 +90,7 @@ def main():
         """,TRACKER_CMD=str(launcher),TRACKER_HOME=str(base))
     except (OSError,subprocess.CalledProcessError):
         print("Could not create the optional desktop shortcut.")
-    print("Open Daily Tracker (Codex) from your desktop or run",launcher)
+    print("Open Time AI (Codex) from your desktop or run",launcher)
     print("Keep its minimized window open while using the tracker.")
     os.startfile(str(launcher),"open",show_cmd=7)
 

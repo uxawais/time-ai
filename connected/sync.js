@@ -58,7 +58,7 @@
       }
       if (canSave) $("storage-warning").hidden = true;
     } catch {
-      $("storage-warning").textContent = "Waiting for the tracker service. Reopen Daily Tracker before making edits.";
+      $("storage-warning").textContent = "Waiting for the tracker service. Reopen Time AI before making edits.";
       $("storage-warning").hidden = false;
     } finally {
       polling = false;
@@ -80,7 +80,7 @@
     } catch {
       document.querySelector(".workspace").hidden = true;
       document.querySelector(".week").hidden = true;
-      $("storage-warning").textContent = "Could not open the tracker database. Restart Daily Tracker and reload this page.";
+      $("storage-warning").textContent = "Could not open the tracker database. Restart Time AI and reload this page.";
       $("storage-warning").hidden = false;
       return;
     }

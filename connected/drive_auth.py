@@ -106,7 +106,7 @@ class _Callback(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", "no-store")
         self.send_header("Referrer-Policy", "no-referrer")
         self.end_headers()
-        self.wfile.write(b"You can close this tab and return to Daily Tracker.")
+        self.wfile.write(b"You can close this tab and return to Time AI.")
 
 
 class _Listener(HTTPServer):

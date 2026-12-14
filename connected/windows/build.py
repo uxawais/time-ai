@@ -13,7 +13,7 @@ from zipfile import ZipFile
 here = Path(__file__).resolve().parent
 src = here.parent
 runtime = Path(sys.argv[1]).resolve()
-output = src.parent / "Daily-Tracker.exe"
+output = src.parent / "Time-AI.exe"
 sha = "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
 if hashlib.sha256(runtime.read_bytes()).hexdigest() != sha:
     raise ValueError("Use the python.org Windows x64 3.14.11 embedded distribution.")
