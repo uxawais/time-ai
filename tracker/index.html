@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6f2">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Daily Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23131b19'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="sr-only">Daily Tracker</h1>
+    <div class="notice" id="storage-warning" role="alert" hidden></div>
+    <nav class="week" aria-label="Week calendar">
+      <div class="week-controls">
+        <div class="week-tools">
+          <span class="kicker">Week view</span>
+          <div class="week-arrows">
+            <button class="arrow prev" id="previous" aria-label="Previous week" title="Previous week"></button>
+            <button class="today" id="today" hidden>Today</button>
+            <button class="arrow next" id="next" aria-label="Next week" title="Next week"></button>
+          </div>
+        </div>
+        <button id="range" title="Go to date" aria-haspopup="dialog"></button>
+      </div>
+      <div id="days" class="days"></div>
+    </nav>
+
+    <div class="workspace">
+      <section class="tasks" aria-labelledby="task-heading">
+        <h2 id="task-heading" class="sr-only"></h2>
+        <div id="list" class="list"></div>
+        <div id="empty" class="empty" hidden>
+          <span class="kicker" id="empty-date"></span>
+          <h2 id="empty-title">Plan your day</h2>
+          <button class="primary plus" id="plan">Add tasks</button>
+          <button class="plain" id="reuse"></button>
+        </div>
+        <div id="task-tools" class="task-tools">
+          <div class="task-actions">
+            <div id="list-actions">
+              <button class="plain plus" id="add" title="Add tasks (N)">Add tasks</button>
+              <button class="plain" id="fresh">Start fresh</button>
+              <span id="progress"></span>
+            </div>
+            <button id="backups" class="plain" title="Data and backups" aria-haspopup="dialog">Backups</button>
+          </div>
+          <span id="total" class="total"></span>
+        </div>
+      </section>
+
+      <aside aria-label="Clock and history">
+        <div class="clock">
+          <svg class="dial" viewBox="0 0 372 372" fill="none" aria-hidden="true">
+            <circle cx="186" cy="186" r="157" stroke="#303937" stroke-width="7"/>
+            <g id="seconds-ring" stroke="currentColor" stroke-width="8.5"></g>
+          </svg>
+          <time id="clock" title="Local time (24-hour clock)"><span id="clock-hour"></span><span id="clock-colon">:</span><span id="clock-minute"></span></time>
+          <button id="pause" hidden>
+            <span class="pause-icon" aria-hidden="true"></span><span id="active-name"></span>
+          </button>
+        </div>
+        <section class="history" aria-labelledby="history-title">
+          <h2 id="history-title">History</h2>
+          <div id="history-viewport" role="group" aria-label="Previous days and weeks" tabindex="0">
+            <div id="history-entries">
+              <div class="history-group">
+                <h3>Previous days</h3>
+                <div class="entries" id="past-days"></div>
+              </div>
+              <div class="history-group">
+                <h3>Previous weeks</h3>
+                <div class="entries" id="past-weeks"></div>
+              </div>
+            </div>
+            <div id="history-track" aria-hidden="true">
+              <div id="history-thumb"></div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <noscript>Enable JavaScript in your browser to use Daily Tracker.</noscript>
+  </main>
+
+  <template id="task-template">
+    <div class="row">
+      <div class="task">
+        <button class="check" role="checkbox"><span></span></button>
+        <button class="task-name" dir="auto"></button>
+        <button class="play"><span aria-hidden="true"></span></button>
+        <button class="reset" title="Reset timer" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4v5h5M3 9l2.5-3a8.8 8.8 0 1 1-1.7 9.5"/>
+          </svg>
+        </button>
+      </div>
+      <div class="time-cell">
+        <button class="duration"><span></span></button>
+      </div>
+    </div>
+  </template>
+  <template id="entry-template">
+    <button class="entry">
+      <span class="entry-info"><strong></strong><small></small></span>
+      <span class="entry-total"></span>
+    </button>
+  </template>
+
+  <dialog id="planner" aria-labelledby="planner-title">
+    <form id="plan-form">
+      <div class="dialog-heading">
+        <h2 id="planner-title">Add tasks</h2>
+        <button class="close" type="button" aria-label="Close"></button>
+      </div>
+      <p class="description" id="plan-date"></p>
+      <label for="names">Type or paste one task per line</label>
+      <textarea id="names" rows="6" maxlength="12000" placeholder="Write the newsletter&#10;Review the homepage&#10;Plan tomorrow" required autofocus></textarea>
+      <label class="option" id="keep-option"><input type="checkbox" id="keep">Keep the seven starter tasks</label>
+      <p class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="secondary cancel">Cancel</button>
+        <button class="primary" id="submit-plan">Add tasks</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <div class="dialog-heading">
+        <h2 id="editor-title">Edit task</h2>
+        <button class="close" aria-label="Close" type="button"></button>
+      </div>
+      <p class="description" id="edit-date"></p>
+      <label for="name">Task name</label>
+      <input type="text" id="name" required maxlength="250" autofocus>
+      <fieldset id="elapsed">
+        <legend>Time spent</legend>
+        <label>Hours<input type="number" id="hours" min="0" max="999" required></label>
+        <label>Minutes<input type="number" id="minutes" min="0" max="59" required></label>
+        <label>Seconds<input type="number" id="seconds" min="0" max="59" required></label>
+      </fieldset>
+      <button type="button" class="plain" id="pause-edit" hidden>Pause timer to edit time</button>
+      <p class="error" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="plain danger" id="remove">Delete</button>
+        <button type="button" class="secondary cancel">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="jump" aria-labelledby="jump-title">
+    <form id="jump-form">
+      <div class="dialog-heading">
+        <h2 id="jump-title">Go to date</h2>
+        <button class="close" type="button" aria-label="Close"></button>
+      </div>
+      <label for="date">Select a day</label>
+      <input type="date" id="date" min="1000-01-01" max="9999-12-31" required autofocus>
+      <div class="actions">
+        <button type="button" class="plain" id="go-today">Today</button>
+        <button type="button" class="secondary cancel">Cancel</button>
+        <button class="primary">Go</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="summary" aria-labelledby="summary-title">
+    <div class="dialog-heading">
+      <h2 id="summary-title"></h2>
+      <button class="close" type="button" aria-label="Close"></button>
+    </div>
+    <p class="description" id="week-total"></p>
+    <div class="entries" id="week-days"></div>
+  </dialog>
+
+  <dialog id="data" aria-labelledby="data-title">
+    <div class="dialog-heading">
+      <h2 id="data-title">Data and backups</h2>
+      <button class="close" type="button" aria-label="Close"></button>
+    </div>
+    <p class="description" id="storage-info">Tasks stay in this browser on this device. Export a backup before moving the file, switching browsers or clearing browser data.</p>
+    <div class="backup-tools">
+      <button class="primary" id="export">Export backup</button>
+      <button class="secondary" id="import">Import backup</button>
+      <input type="file" accept=".json,application/json" hidden id="backup-file" aria-label="Choose backup">
+    </div>
+    <p class="error" role="alert" hidden></p>
+    <div class="tips">
+      <h3>Using your tracker</h3>
+      <p>Press N to add tasks. Click a name or time to edit it. Use the circle to mark a task complete.</p>
+      <p>Today’s timer runs even if you close the tab. Starting another task pauses the first. Timers stop at local midnight.</p>
+    </div>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-detail">
+    <div class="dialog-heading"><h2 id="confirm-title"></h2></div>
+    <p class="description" id="confirm-detail"></p>
+    <div class="actions">
+      <button type="button" class="secondary cancel" autofocus>Cancel</button>
+      <button class="primary destructive" id="confirm-action"></button>
+    </div>
+  </dialog>
+  <div id="status" class="sr-only" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

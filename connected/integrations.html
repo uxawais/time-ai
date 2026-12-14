@@ -1,0 +1,59 @@
+    <button id="settings" hidden class="plain" title="Settings" aria-label="Settings" aria-haspopup="dialog">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 2h4l.7 2.6 1.8 1 2.6-.7 2 3.5-1.9 2v3.2l1.9 2-2 3.5-2.6-.7-1.8 1L14 22h-4l-.7-2.6-1.8-1-2.6.7-2-3.5 1.9-2v-3.2l-1.9-2 2-3.5 2.6.7 1.8-1Z"/>
+        <circle cx="12" cy="12" r="3.5"/>
+      </svg>
+    </button>
+    <dialog id="integrations" aria-labelledby="integrations-title">
+      <div class="dialog-heading">
+        <span class="kicker">Settings</span>
+        <button class="close" type="button" aria-label="Close"></button>
+      </div>
+      <h2 id="integrations-title">Integrations</h2>
+      <p class="description">Connected tools can read tasks and history, add tasks, control timers and mark tasks complete.</p>
+      <div id="clients"></div>
+      <section class="integration">
+        <div class="integration-row">
+          <h3>Other MCP tools</h3>
+          <button class="secondary" id="configure" aria-controls="manual" aria-expanded="false">Configure</button>
+        </div>
+        <div id="manual" hidden>
+          <p class="description">Add daily_tracker as a local stdio server in your tool. Merge this entry with existing settings. To disconnect, remove the entry and restart the tool.</p>
+          <textarea id="mcp-config" rows="7" readonly aria-label="MCP configuration" spellcheck="false"></textarea>
+          <div class="backup-tools">
+            <button class="secondary" id="copy-config">Copy configuration</button>
+            <button class="plain" id="test-mcp">Test connection</button>
+          </div>
+        </div>
+      </section>
+      <p id="integration-status" role="status" class="description" hidden></p>
+      <section class="integration" id="drive" hidden>
+        <div class="integration-row">
+          <div>
+            <h3>Google Drive</h3>
+            <small id="drive-status" role="status"></small>
+          </div>
+          <button class="secondary" id="drive-connect" hidden>Connect</button>
+          <button class="plain danger" id="drive-disconnect" hidden>Disconnect</button>
+        </div>
+        <div id="drive-tools" hidden>
+          <small id="drive-last"></small>
+          <div class="backup-tools">
+            <button class="secondary" id="drive-backup">Back up now</button>
+            <button class="secondary" id="drive-history">Previous backups</button>
+          </div>
+          <div id="drive-list"></div>
+          <form id="drive-weekly">
+            <label>Weekly backup
+              <select id="drive-day" required><option value="">Select day</option></select>
+            </label>
+            <label>Local time<input type="time" id="drive-time" required></label>
+            <div class="backup-tools">
+              <button class="secondary" id="drive-save">Save schedule</button>
+              <button type="button" class="plain" id="drive-disable" hidden>Disable schedule</button>
+            </div>
+          </form>
+        </div>
+        <small id="drive-message" role="status" hidden></small>
+      </section>
+    </dialog>

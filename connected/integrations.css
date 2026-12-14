@@ -1,0 +1,60 @@
+/* Leave the existing calendar and workspace geometry unchanged. */
+.app { position: relative; }
+#settings {
+  position: absolute;
+  right: 0;
+  top: calc(28 * var(--u) + max(32px, 46 * var(--u)));
+  transform: translateY(-50%);
+  width: min(3.264vw, 47px);
+  padding: 0;
+}
+@media (min-width: 871px) and (max-height: 730px) {
+  #settings { top: 45px; }
+}
+@media (max-width: 1120px) {
+  #settings { width: 3vw; }
+}
+@media (max-width: 870px) {
+  #settings { top: 32px; right: calc(4vw + 10px); width: 32px; min-height: 32px; transform: none; }
+  .app:has(#settings:not([hidden])) .week-controls { padding-right: 39px; }
+}
+@media (max-width: 600px) {
+  #settings { top: 22px; right: 20px; }
+}
+@media (max-width: 370px) {
+  .app:has(#settings:not([hidden])) .week-arrows button { min-width: 24px; }
+  .app:has(#settings:not([hidden])) #range { font-size: 13px; }
+  #settings { right: 14px; }
+}
+#integrations { width: min(474px, calc(100vw - 32px)); }
+#integrations .kicker { font-size: 12px; }
+#integrations-title { margin-top: 4px; font-size: 23px; letter-spacing: -.4px; }
+.integration { border-top: 1px solid var(--divider); padding: 16px 0; }
+#integrations > .integration { padding-bottom: 0; }
+.integration-row { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.integration h3 { font-size: 16px; }
+.integration small { color: var(--muted); display: block; margin-top: 4px; line-height: 1.4; }
+.integration .plain, .integration .secondary { font-size: 13px; min-height: 36px; padding-inline: 12px; }
+.integration [data-state="configured"] { color: var(--focus); }
+.integration .test { margin: 4px 0 -6px -12px; color: var(--focus); }
+#integrations :disabled { opacity: .55; }
+#manual .description { margin-bottom: 0; }
+#mcp-config { font: 500 12px/1.6 var(--mono); overflow-wrap: anywhere; }
+#manual .backup-tools { margin-top: 8px; }
+#integration-status { margin: 16px 0 0; padding: 12px; border-radius: 9px; background: var(--surface); }
+#integration-status.danger { color: var(--danger); }
+#drive .backup-tools, #drive-weekly { margin-top: 12px; flex-wrap: wrap; }
+#drive-weekly { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#drive-weekly .backup-tools { grid-column: 1 / -1; margin-top: 0; }
+#drive-day { font-family: inherit; color: inherit; height: 46px; }
+#drive-list .integration-row { margin-top: 8px; flex-wrap: wrap; }
+#drive-message.danger { color: var(--danger); }
+@media (max-width: 420px) {
+  #drive-weekly { grid-template-columns: minmax(0, 1fr); }
+  #drive .backup-tools { flex-direction: column; align-items: stretch; }
+}
+#integrations .integration-row > button { min-width: 100px; }
+@media (max-width: 380px) {
+  #manual .backup-tools { flex-direction: column; }
+  .integration h3 { font-size: 14px; }
+}
