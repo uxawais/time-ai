@@ -82,7 +82,7 @@
       const messages = {
         configured: "Restart " + name + " to load daily_tracker.",
         disconnected: "Restart " + name + " to finish disconnecting.",
-        tested: "The local server listed all five tools and read test data. To verify access, ask " + name + " to use daily_tracker to read today’s tasks.",
+        tested: "The local server listed all seven tools and read test data. To verify access, ask " + name + " to use daily_tracker to read today’s tasks.",
         failed: "The local MCP test failed. Check the Time AI installation.",
         unchanged: "Settings may have changed. Check the current configuration before trying again."
       };

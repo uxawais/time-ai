@@ -1,14 +1,24 @@
 # Time AI
 
+[![Download for Windows](download-windows.svg)](https://github.com/uxawais/time-ai/releases/latest/download/Time-AI.exe)
+
+[Download the standalone HTML version](https://github.com/uxawais/time-ai/releases/latest/download/Time-AI.html)
+
 Time AI is a local-first task planner and time tracker for Windows. Plan a day, run one timer at a time, and review your weekly totals. The connected version lets Codex work with the same tasks through MCP.
+
+## Install on Windows
+
+Run **Time-AI.exe** on Windows 10 or 11 (x64). The installer includes Python, adds a **Time AI** desktop shortcut and opens the app in Edge or your default browser. To enable MCP, open **Settings → Integrations**, connect Codex or Claude Desktop, then restart that client.
+
+**Upgrading from Daily Tracker?** Pause your timer and choose **Backups → Export backup**. Close the tracker and quit connected clients. Allow three minutes for the local server to exit, then run the installer under the same Windows account. The app keeps the existing database location and the `daily_tracker` connection name.
 
 ## Try it in your browser
 
-Download [Time-AI.html](https://github.com/uxawais/time-ai/raw/refs/heads/main/Time-AI.html) and open it locally. Pick a date, add your tasks, and press play on a task to start tracking. Starting another task pauses the previous one.
+Download [Time-AI.html](https://github.com/uxawais/time-ai/releases/latest/download/Time-AI.html) and open it locally. Pick a date, add your tasks, and press play on a task to start tracking. Starting another task pauses the previous one.
 
 The standalone file saves data in the current browser profile. Use **Backups** to export your records before moving the file or clearing browser storage.
 
-## Run the connected version
+## Run the connected version from source
 
 With Python 3.14 installed, run this command from the repository root in PowerShell.
 

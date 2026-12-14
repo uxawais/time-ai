@@ -83,7 +83,7 @@ async function test() {
     await click("confirm-action");
     await message("Restart "+name+" to load");
     await button("Test connection for "+name);
-    await message("listed all five");
+    await message("listed all seven");
   }
   await shot("settings");
   await click("configure");
@@ -93,7 +93,7 @@ async function test() {
   assert.deepEqual(JSON.parse(readFileSync(claude)).mcpServers.daily_tracker,entry);
   assert(readFileSync(codex,"utf8").startsWith(codexOriginal));
   await click("test-mcp");
-  await message("listed all five");
+  await message("listed all seven");
   assert.deepEqual(await state(), initial);
   for (const width of [320,375,600,768,871,1024,1366]) {
     await page.setViewportSize({width,height:700});
@@ -128,6 +128,17 @@ async function test() {
   await message("finish disconnecting");
   assert.deepEqual(JSON.parse(readFileSync(claude)),claudeOriginal);
   assert.equal(rpc("read_tracker").days[0].tasks[0].name,task.name);
+  const change = (name, args={}) => rpc(name,{id:task.id,revision:rpc("read_tracker").revision,...args});
+  change("start_timer");
+  await new Promise(resolve=>setTimeout(resolve,150));
+  change("rename_task",{name:"Renamed"});
+  change("pause_timer");
+  change("set_completion",{done:true});
+  const updated=rpc("read_tracker").days[0].tasks[0];
+  assert.equal(updated.name,"Renamed");
+  assert(updated.done && updated.ms>0);
+  change("delete_task");
+  assert.equal(rpc("read_tracker").days[0].tasks.length,0);
   assert.deepEqual(errors,[]);
   console.log("EXE payload passed. Clean launch, client profiles, cancel, connect, test, manual setup, sync, disconnect, layouts.");
 }
